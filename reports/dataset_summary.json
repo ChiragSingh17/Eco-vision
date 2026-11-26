@@ -1,0 +1,163 @@
+{
+  "generated_at_utc": "2026-11-25T10:04:11.188652+00:00",
+  "dataset_root": "C:\\Users\\HP\\OneDrive\\Desktop\\Eco Vision\\data\\raw",
+  "seed": 42,
+  "split_ratios_requested": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "class_names": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "totals": {
+    "discovered": 2527,
+    "valid": 2527,
+    "used": 2521,
+    "excluded_cross_class_duplicates": 6,
+    "corrupted": 0
+  },
+  "raw_counts": {
+    "cardboard": 403,
+    "glass": 501,
+    "metal": 410,
+    "paper": 594,
+    "plastic": 482,
+    "trash": 137
+  },
+  "valid_counts": {
+    "cardboard": 403,
+    "glass": 501,
+    "metal": 410,
+    "paper": 594,
+    "plastic": 482,
+    "trash": 137
+  },
+  "used_counts": {
+    "cardboard": 403,
+    "glass": 498,
+    "metal": 409,
+    "paper": 594,
+    "plastic": 480,
+    "trash": 137
+  },
+  "excluded_duplicate_counts": {
+    "cardboard": 0,
+    "glass": 3,
+    "metal": 1,
+    "paper": 0,
+    "plastic": 2,
+    "trash": 0
+  },
+  "split_totals": {
+    "train": 1765,
+    "val": 378,
+    "test": 378
+  },
+  "split_counts": {
+    "train": {
+      "cardboard": 282,
+      "glass": 349,
+      "metal": 286,
+      "paper": 416,
+      "plastic": 336,
+      "trash": 96
+    },
+    "val": {
+      "cardboard": 60,
+      "glass": 75,
+      "metal": 61,
+      "paper": 89,
+      "plastic": 72,
+      "trash": 21
+    },
+    "test": {
+      "cardboard": 61,
+      "glass": 74,
+      "metal": 62,
+      "paper": 89,
+      "plastic": 72,
+      "trash": 20
+    }
+  },
+  "actual_split_percentages": {
+    "train": 70.01,
+    "val": 14.99,
+    "test": 14.99
+  },
+  "class_imbalance_ratio": 4.34,
+  "train_class_weights": {
+    "cardboard": 1.0431,
+    "glass": 0.8429,
+    "metal": 1.0286,
+    "paper": 0.7071,
+    "plastic": 0.8755,
+    "trash": 3.0642
+  },
+  "image_sizes": {
+    "512x384": 2527
+  },
+  "modes": {
+    "RGB": 2527
+  },
+  "duplicate_groups": [
+    {
+      "sha256": "81546d1362d75fc60718e5852593c58f66f813e8c1e9d1eae6871fedb02e2868",
+      "files": [
+        "Garbage classification/Garbage classification/glass/glass115.jpg",
+        "Garbage classification/Garbage classification/metal/metal91.jpg"
+      ],
+      "classes": [
+        "glass",
+        "metal"
+      ],
+      "conflict": true,
+      "action": "excluded"
+    },
+    {
+      "sha256": "c41b99aec8a3257c8668a2144ebbaf8042018f0a85d88e22bf4e413b43693dd8",
+      "files": [
+        "Garbage classification/Garbage classification/glass/glass176.jpg",
+        "Garbage classification/Garbage classification/plastic/plastic152.jpg"
+      ],
+      "classes": [
+        "glass",
+        "plastic"
+      ],
+      "conflict": true,
+      "action": "excluded"
+    },
+    {
+      "sha256": "e971f4f8f50e960e454ea724cec922fc2988bbf4027aa48b553e139bb5890968",
+      "files": [
+        "Garbage classification/Garbage classification/glass/glass389.jpg",
+        "Garbage classification/Garbage classification/plastic/plastic332.jpg"
+      ],
+      "classes": [
+        "glass",
+        "plastic"
+      ],
+      "conflict": true,
+      "action": "excluded"
+    }
+  ],
+  "corrupted_images": [],
+  "policies": {
+    "split": "Stratified per class with a fixed random seed.",
+    "duplicates": "Exact duplicates stay in one split. Cross-class duplicate groups are excluded because their labels are ambiguous.",
+    "augmentation": "Augmentation will be applied to the training split only in the PyTorch training stage.",
+    "imbalance": "Use the saved training class weights with CrossEntropyLoss."
+  },
+  "recommendation": "The dataset is imbalanced. Use class weights and training-only augmentation, and report macro-averaged metrics.",
+  "reports": {
+    "summary_json": "reports/dataset_summary.json",
+    "split_manifest_csv": "reports/split_manifest.csv",
+    "distribution_png": "reports/dataset_distribution.png",
+    "sample_images_png": "reports/sample_images.png"
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "stage": 3,
+  "model": "RandomForestClassifier",
+  "model_hyperparameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 400,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "feature_version": "1.0",
+  "feature_count": 146,
+  "feature_image_size": [
+    256,
+    256
+  ],
+  "class_names": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "seed": 42,
+  "split_sizes": {
+    "train": 1765,
+    "val": 378,
+    "test": 378
+  },
+  "training_policy": "Trained on the training split only. Validation was used for sanity checks. Test metrics are reported once and were not used for hyperparameter tuning.",
+  "metrics": {
+    "train": {
+      "accuracy": 0.9994,
+      "balanced_accuracy": 0.9996,
+      "macro_precision": 0.9994,
+      "macro_recall": 0.9996,
+      "macro_f1": 0.9995,
+      "weighted_precision": 0.9994,
+      "weighted_recall": 0.9994,
+      "weighted_f1": 0.9994,
+      "support": 1765,
+      "classification_report": {
+        "cardboard": {
+          "precision": 0.9964664310954063,
+          "recall": 1.0,
+          "f1-score": 0.9982300884955753,
+          "support": 282.0
+        },
+        "glass": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 349.0
+        },
+        "metal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 286.0
+        },
+        "paper": {
+          "precision": 1.0,
+          "recall": 0.9975961538461539,
+          "f1-score": 0.9987966305655837,
+          "support": 416.0
+        },
+        "plastic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 336.0
+        },
+        "trash": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 96.0
+        },
+        "accuracy": 0.9994334277620397,
+        "macro avg": {
+          "precision": 0.9994110718492344,
+          "recall": 0.9995993589743589,
+          "f1-score": 0.9995044531768599,
+          "support": 1765.0
+        },
+        "weighted avg": {
+          "precision": 0.9994354297840818,
+          "recall": 0.9994334277620397,
+          "f1-score": 0.9994335882555438,
+          "support": 1765.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          282,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          349,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          286,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          415,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          336,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          96
+        ]
+      ]
+    },
+    "validation": {
+      "accuracy": 0.7857,
+      "balanced_accuracy": 0.7502,
+      "macro_precision": 0.8048,
+      "macro_recall": 0.7502,
+      "macro_f1": 0.7689,
+      "weighted_precision": 0.792,
+      "weighted_recall": 0.7857,
+      "weighted_f1": 0.7842,
+      "support": 378,
+      "classification_report": {
+        "cardboard": {
+          "precision": 0.9230769230769231,
+          "recall": 0.8,
+          "f1-score": 0.8571428571428571,
+          "support": 60.0
+        },
+        "glass": {
+          "precision": 0.7439024390243902,
+          "recall": 0.8133333333333334,
+          "f1-score": 0.7770700636942676,
+          "support": 75.0
+        },
+        "metal": {
+          "precision": 0.8392857142857143,
+          "recall": 0.7704918032786885,
+          "f1-score": 0.8034188034188035,
+          "support": 61.0
+        },
+        "paper": {
+          "precision": 0.7619047619047619,
+          "recall": 0.898876404494382,
+          "f1-score": 0.8247422680412371,
+          "support": 89.0
+        },
+        "plastic": {
+          "precision": 0.7142857142857143,
+          "recall": 0.6944444444444444,
+          "f1-score": 0.704225352112676,
+          "support": 72.0
+        },
+        "trash": {
+          "precision": 0.8461538461538461,
+          "recall": 0.5238095238095238,
+          "f1-score": 0.6470588235294118,
+          "support": 21.0
+        },
+        "accuracy": 0.7857142857142857,
+        "macro avg": {
+          "precision": 0.8047682331218917,
+          "recall": 0.750159251560062,
+          "f1-score": 0.7689430279898755,
+          "support": 378.0
+        },
+        "weighted avg": {
+          "precision": 0.7920133674343894,
+          "recall": 0.7857142857142857,
+          "f1-score": 0.7841584542753675,
+          "support": 378.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          48,
+          1,
+          2,
+          4,
+          4,
+          1
+        ],
+        [
+          0,
+          61,
+          2,
+          3,
+          9,
+          0
+        ],
+        [
+          1,
+          8,
+          47,
+          3,
+          2,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          80,
+          4,
+          1
+        ],
+        [
+          2,
+          3,
+          3,
+          14,
+          50,
+          0
+        ],
+        [
+          1,
+          5,
+          2,
+          1,
+          1,
+          11
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.8307,
+      "balanced_accuracy": 0.8015,
+      "macro_precision": 0.8533,
+      "macro_recall": 0.8015,
+      "macro_f1": 0.8206,
+      "weighted_precision": 0.8377,
+      "weighted_recall": 0.8307,
+      "weighted_f1": 0.8296,
+      "support": 378,
+      "classification_report": {
+        "cardboard": {
+          "precision": 0.8867924528301887,
+          "recall": 0.7704918032786885,
+          "f1-score": 0.8245614035087719,
+          "support": 61.0
+        },
+        "glass": {
+          "precision": 0.7530864197530864,
+          "recall": 0.8243243243243243,
+          "f1-score": 0.7870967741935484,
+          "support": 74.0
+        },
+        "metal": {
+          "precision": 0.9259259259259259,
+          "recall": 0.8064516129032258,
+          "f1-score": 0.8620689655172413,
+          "support": 62.0
+        },
+        "paper": {
+          "precision": 0.8113207547169812,
+          "recall": 0.9662921348314607,
+          "f1-score": 0.882051282051282,
+          "support": 89.0
+        },
+        "plastic": {
+          "precision": 0.8142857142857143,
+          "recall": 0.7916666666666666,
+          "f1-score": 0.8028169014084507,
+          "support": 72.0
+        },
+        "trash": {
+          "precision": 0.9285714285714286,
+          "recall": 0.65,
+          "f1-score": 0.7647058823529411,
+          "support": 20.0
+        },
+        "accuracy": 0.8306878306878307,
+        "macro avg": {
+          "precision": 0.8533304493472209,
+          "recall": 0.8015377570007277,
+          "f1-score": 0.8205502015053726,
+          "support": 378.0
+        },
+        "weighted avg": {
+          "precision": 0.8376658446073774,
+          "recall": 0.8306878306878307,
+          "f1-score": 0.8296063000461852,
+          "support": 378.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          47,
+          4,
+          1,
+          6,
+          3,
+          0
+        ],
+        [
+          2,
+          61,
+          3,
+          0,
+          8,
+          0
+        ],
+        [
+          1,
+          7,
+          50,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          86,
+          0,
+          1
+        ],
+        [
+          1,
+          6,
+          0,
+          8,
+          57,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          3,
+          1,
+          13
+        ]
+      ]
+    }
+  },
+  "top_feature_importances": [
+    {
+      "feature": "hsv_h_hist_03",
+      "importance": 0.024033
+    },
+    {
+      "feature": "hsv_s_hist_02",
+      "importance": 0.023146
+    },
+    {
+      "feature": "hsv_s_mean",
+      "importance": 0.022868
+    },
+    {
+      "feature": "hsv_h_mean",
+      "importance": 0.019515
+    },
+    {
+      "feature": "hsv_h_hist_02",
+      "importance": 0.019269
+    },
+    {
+      "feature": "hsv_s_hist_04",
+      "importance": 0.018097
+    },
+    {
+      "feature": "hsv_s_hist_01",
+      "importance": 0.018023
+    },
+    {
+      "feature": "hsv_s_hist_05",
+      "importance": 0.015976
+    },
+    {
+      "feature": "hsv_s_hist_15",
+      "importance": 0.015689
+    },
+    {
+      "feature": "hsv_s_hist_14",
+      "importance": 0.015597
+    },
+    {
+      "feature": "hsv_s_hist_11",
+      "importance": 0.015091
+    },
+    {
+      "feature": "bgr_b_mean",
+      "importance": 0.015057
+    },
+    {
+      "feature": "hsv_s_hist_10",
+      "importance": 0.013769
+    },
+    {
+      "feature": "hsv_h_hist_04",
+      "importance": 0.013626
+    },
+    {
+      "feature": "hsv_h_hist_20",
+      "importance": 0.013601
+    },
+    {
+      "feature": "hsv_s_hist_00",
+      "importance": 0.013057
+    },
+    {
+      "feature": "hsv_s_hist_16",
+      "importance": 0.011877
+    },
+    {
+      "feature": "hsv_s_hist_12",
+      "importance": 0.011165
+    },
+    {
+      "feature": "sobel_std",
+      "importance": 0.010559
+    },
+    {
+      "feature": "hsv_s_hist_06",
+      "importance": 0.010087
+    }
+  ],
+  "comparison_with_resnet18": {
+    "status": "complete",
+    "report": "reports\\model_comparison.json",
+    "resnet18_test_accuracy": 0.8889,
+    "resnet18_test_macro_f1": 0.8829,
+    "delta_accuracy": 0.0582,
+    "delta_macro_f1": 0.0623
+  },
+  "limitations": [
+    "Handcrafted features do not learn spatial object parts.",
+    "Colour histograms are sensitive to lighting and background.",
+    "Texture statistics cannot reliably separate similar materials.",
+    "The baseline is expected to underperform transfer learning.",
+    "TrashNet has clean single-object images, so real-world images may be harder."
+  ],
+  "reports": {
+    "evaluation_json": "C:\\Users\\HP\\OneDrive\\Desktop\\Eco Vision\\reports\\baseline_evaluation.json",
+    "confusion_matrix_png": "C:\\Users\\HP\\OneDrive\\Desktop\\Eco Vision\\reports\\baseline_confusion_matrix.png",
+    "feature_importance_png": "C:\\Users\\HP\\OneDrive\\Desktop\\Eco Vision\\reports\\baseline_feature_importance.png",
+    "classification_report_csv": "C:\\Users\\HP\\OneDrive\\Desktop\\Eco Vision\\reports\\baseline_classification_report.csv"
+  }
+}

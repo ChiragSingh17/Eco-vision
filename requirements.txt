@@ -1,0 +1,47 @@
+# EcoVision AI - core dependencies
+# Python 3.11 is required.
+#
+# Install PyTorch first using the command for your machine:
+#   CPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   CUDA: use the selector at https://pytorch.org/get-started/locally/
+# Then run:
+#   pip install -r requirements.txt
+
+# Data science and traditional machine learning
+numpy>=1.26,<3.0
+pandas>=2.1,<3.0
+scikit-learn>=1.4,<2.0
+scipy>=1.11,<2.0
+
+# Deep learning and computer vision
+torch>=2.2,<3.0
+torchvision>=0.17,<1.0
+opencv-python>=4.9,<5.0
+Pillow>=10.2,<13.0
+
+# Visualisation and application
+matplotlib>=3.8,<4.0
+seaborn>=0.13,<1.0
+plotly>=5.20,<7.0
+streamlit>=1.36,<2.0
+
+# Generative AI, multimodal models, and RAG
+transformers>=4.49,<5.0
+huggingface-hub>=0.25,<1.0
+accelerate>=0.30,<2.0
+safetensors>=0.4,<1.0
+qwen-vl-utils>=0.0.10,<1.0
+langchain>=0.3,<1.0
+langchain-community>=0.3,<1.0
+langchain-huggingface>=0.1,<1.0
+langchain-text-splitters>=0.3,<1.0
+sentence-transformers>=3.0,<6.0
+faiss-cpu>=1.8,<2.0
+
+# Dataset, notebooks, configuration, and quality checks
+kaggle>=1.6,<2.0
+python-dotenv>=1.0,<2.0
+tqdm>=4.66,<5.0
+jupyterlab>=4.1,<5.0
+ipykernel>=6.29,<8.0
+pytest>=8.0,<9.0

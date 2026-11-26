@@ -1,0 +1,92 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+kaggle.json
+
+# Raw dataset (large; download it locally)
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated train/val/test images
+data/processed/train/*
+!data/processed/train/.gitkeep
+data/processed/val/*
+!data/processed/val/.gitkeep
+data/processed/test/*
+!data/processed/test/.gitkeep
+
+# Local classification history
+data/classification_history.csv
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Model artifacts are too large for normal Git repositories
+models/*.pth
+models/*.pt
+models/*.onnx
+models/*.h5
+models/*.keras
+models/*.bin
+models/*.safetensors
+models/*.joblib
+models/*.pkl
+!models/.gitkeep
+
+# Cached handcrafted features for the Scikit-learn baseline
+data/processed/*.npz
+
+# Local webcam snapshots
+reports/webcam_snapshot_*.jpg
+
+# Optional generated logs
+reports/*.log
+logs/
+
+# Notebook outputs
+.ipynb_checkpoints/
+
+# Testing and cache tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Archives downloaded from Kaggle
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Streamlit local state
+.streamlit/secrets.toml
+
+# Local Hugging Face / Sentence Transformers caches if created in the project
+.cache/huggingface/
+.hf_cache/
+huggingface_cache/
+sentence_transformers_cache/

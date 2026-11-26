@@ -1,0 +1,291 @@
+{
+  "stage": 4,
+  "model": "resnet18",
+  "pretrained": true,
+  "class_names": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "class_counts": {
+    "cardboard": 282,
+    "glass": 349,
+    "metal": 286,
+    "paper": 416,
+    "plastic": 336,
+    "trash": 96
+  },
+  "class_weights": {
+    "cardboard": 1.0431,
+    "glass": 0.8429,
+    "metal": 1.0286,
+    "paper": 0.7071,
+    "plastic": 0.8755,
+    "trash": 3.0642
+  },
+  "config": {
+    "batch_size": 64,
+    "num_workers": 2,
+    "threads": 8,
+    "frozen_epochs": 2,
+    "fine_tune_epochs": 6,
+    "patience": 3,
+    "image_size": 224,
+    "pretrained": true,
+    "frozen_lr": 0.001,
+    "layer4_lr": 0.0001,
+    "fc_lr": 0.0005,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05
+  },
+  "best": {
+    "epoch": 7,
+    "phase": "fine_tune",
+    "val_macro_f1": 0.873
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "phase": "frozen",
+      "phase_epoch": 1,
+      "learning_rates": [
+        0.000505
+      ],
+      "train": {
+        "accuracy": 0.3711,
+        "balanced_accuracy": 0.3883,
+        "macro_precision": 0.3862,
+        "macro_recall": 0.3883,
+        "macro_f1": 0.3659,
+        "weighted_precision": 0.4212,
+        "weighted_recall": 0.3711,
+        "weighted_f1": 0.3853,
+        "support": 1765,
+        "loss": 1.5568
+      },
+      "val": {
+        "accuracy": 0.582,
+        "balanced_accuracy": 0.5388,
+        "macro_precision": 0.6608,
+        "macro_recall": 0.5388,
+        "macro_f1": 0.5564,
+        "weighted_precision": 0.636,
+        "weighted_recall": 0.582,
+        "weighted_f1": 0.5812,
+        "support": 378,
+        "loss": 1.1597
+      },
+      "elapsed_seconds": 499.3
+    },
+    {
+      "epoch": 2,
+      "phase": "frozen",
+      "phase_epoch": 2,
+      "learning_rates": [
+        1e-05
+      ],
+      "train": {
+        "accuracy": 0.6357,
+        "balanced_accuracy": 0.6328,
+        "macro_precision": 0.6103,
+        "macro_recall": 0.6328,
+        "macro_f1": 0.61,
+        "weighted_precision": 0.6612,
+        "weighted_recall": 0.6357,
+        "weighted_f1": 0.6413,
+        "support": 1765,
+        "loss": 1.1997
+      },
+      "val": {
+        "accuracy": 0.6508,
+        "balanced_accuracy": 0.663,
+        "macro_precision": 0.6614,
+        "macro_recall": 0.663,
+        "macro_f1": 0.6537,
+        "weighted_precision": 0.6737,
+        "weighted_recall": 0.6508,
+        "weighted_f1": 0.6547,
+        "support": 378,
+        "loss": 1.0411
+      },
+      "elapsed_seconds": 223.1
+    },
+    {
+      "epoch": 3,
+      "phase": "fine_tune",
+      "phase_epoch": 1,
+      "learning_rates": [
+        9.337e-05,
+        0.00046657
+      ],
+      "train": {
+        "accuracy": 0.7428,
+        "balanced_accuracy": 0.7348,
+        "macro_precision": 0.7121,
+        "macro_recall": 0.7348,
+        "macro_f1": 0.7145,
+        "weighted_precision": 0.7652,
+        "weighted_recall": 0.7428,
+        "weighted_f1": 0.7498,
+        "support": 1765,
+        "loss": 0.9256
+      },
+      "val": {
+        "accuracy": 0.8122,
+        "balanced_accuracy": 0.8023,
+        "macro_precision": 0.7951,
+        "macro_recall": 0.8023,
+        "macro_f1": 0.7975,
+        "weighted_precision": 0.8174,
+        "weighted_recall": 0.8122,
+        "weighted_f1": 0.8133,
+        "support": 378,
+        "loss": 0.5637
+      },
+      "elapsed_seconds": 297.4
+    },
+    {
+      "epoch": 4,
+      "phase": "fine_tune",
+      "phase_epoch": 2,
+      "learning_rates": [
+        7.525e-05,
+        0.00037525
+      ],
+      "train": {
+        "accuracy": 0.8833,
+        "balanced_accuracy": 0.896,
+        "macro_precision": 0.858,
+        "macro_recall": 0.896,
+        "macro_f1": 0.8677,
+        "weighted_precision": 0.8968,
+        "weighted_recall": 0.8833,
+        "weighted_f1": 0.8866,
+        "support": 1765,
+        "loss": 0.6165
+      },
+      "val": {
+        "accuracy": 0.8519,
+        "balanced_accuracy": 0.8701,
+        "macro_precision": 0.8363,
+        "macro_recall": 0.8701,
+        "macro_f1": 0.8442,
+        "weighted_precision": 0.865,
+        "weighted_recall": 0.8519,
+        "weighted_f1": 0.8536,
+        "support": 378,
+        "loss": 0.4817
+      },
+      "elapsed_seconds": 148.7
+    },
+    {
+      "epoch": 5,
+      "phase": "fine_tune",
+      "phase_epoch": 3,
+      "learning_rates": [
+        5.05e-05,
+        0.0002505
+      ],
+      "train": {
+        "accuracy": 0.9275,
+        "balanced_accuracy": 0.9309,
+        "macro_precision": 0.9052,
+        "macro_recall": 0.9309,
+        "macro_f1": 0.915,
+        "weighted_precision": 0.9321,
+        "weighted_recall": 0.9275,
+        "weighted_f1": 0.9287,
+        "support": 1765,
+        "loss": 0.5175
+      },
+      "val": {
+        "accuracy": 0.8651,
+        "balanced_accuracy": 0.8628,
+        "macro_precision": 0.8428,
+        "macro_recall": 0.8628,
+        "macro_f1": 0.8473,
+        "weighted_precision": 0.8727,
+        "weighted_recall": 0.8651,
+        "weighted_f1": 0.8654,
+        "support": 378,
+        "loss": 0.4545
+      },
+      "elapsed_seconds": 155.5
+    },
+    {
+      "epoch": 6,
+      "phase": "fine_tune",
+      "phase_epoch": 4,
+      "learning_rates": [
+        2.575e-05,
+        0.00012575
+      ],
+      "train": {
+        "accuracy": 0.9569,
+        "balanced_accuracy": 0.9631,
+        "macro_precision": 0.9436,
+        "macro_recall": 0.9631,
+        "macro_f1": 0.952,
+        "weighted_precision": 0.9584,
+        "weighted_recall": 0.9569,
+        "weighted_f1": 0.9572,
+        "support": 1765,
+        "loss": 0.4473
+      },
+      "val": {
+        "accuracy": 0.8704,
+        "balanced_accuracy": 0.8682,
+        "macro_precision": 0.8501,
+        "macro_recall": 0.8682,
+        "macro_f1": 0.8567,
+        "weighted_precision": 0.8757,
+        "weighted_recall": 0.8704,
+        "weighted_f1": 0.8715,
+        "support": 378,
+        "loss": 0.4149
+      },
+      "elapsed_seconds": 162.4
+    },
+    {
+      "epoch": 7,
+      "phase": "fine_tune",
+      "phase_epoch": 5,
+      "learning_rates": [
+        7.63e-06,
+        3.443e-05
+      ],
+      "train": {
+        "accuracy": 0.9666,
+        "balanced_accuracy": 0.9711,
+        "macro_precision": 0.9516,
+        "macro_recall": 0.9711,
+        "macro_f1": 0.9599,
+        "weighted_precision": 0.9685,
+        "weighted_recall": 0.9666,
+        "weighted_f1": 0.9669,
+        "support": 1765,
+        "loss": 0.4275
+      },
+      "val": {
+        "accuracy": 0.8836,
+        "balanced_accuracy": 0.8801,
+        "macro_precision": 0.8693,
+        "macro_recall": 0.8801,
+        "macro_f1": 0.873,
+        "weighted_precision": 0.8877,
+        "weighted_recall": 0.8836,
+        "weighted_f1": 0.8843,
+        "support": 378,
+        "loss": 0.407
+      },
+      "elapsed_seconds": 172.8
+    }
+  ],
+  "training_policy": "The model is selected by validation macro F1. The test split is evaluated once after training and is not used for tuning.",
+  "epochs_completed": 7,
+  "configured_epochs": 8,
+  "run_status": "Completed 7 of 8 configured epochs. The best validation checkpoint (epoch 7) was retained after the CPU time budget was reached; the test split was evaluated once with this checkpoint."
+}

@@ -1,0 +1,33 @@
+{
+  "stage": 4,
+  "test_split_size": 378,
+  "same_test_split": true,
+  "models": {
+    "scikit_learn_baseline": {
+      "model": "RandomForestClassifier",
+      "metrics": {
+        "accuracy": 0.8307,
+        "macro_f1": 0.8206,
+        "weighted_f1": 0.8296,
+        "balanced_accuracy": 0.8015
+      }
+    },
+    "resnet18": {
+      "model": "resnet18",
+      "metrics": {
+        "accuracy": 0.8889,
+        "macro_f1": 0.8829,
+        "weighted_f1": 0.8893,
+        "balanced_accuracy": 0.8945
+      }
+    }
+  },
+  "delta_resnet18_minus_baseline": {
+    "accuracy": 0.0582,
+    "macro_f1": 0.0623,
+    "weighted_f1": 0.0597,
+    "balanced_accuracy": 0.093
+  },
+  "winner_by_macro_f1": "resnet18",
+  "note": "Both models were evaluated on the same held-out test split. The baseline is a handcrafted-feature Random Forest; ResNet18 uses transfer learning from ImageNet weights."
+}

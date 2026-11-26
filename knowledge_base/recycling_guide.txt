@@ -1,0 +1,134 @@
+# EcoVision AI Recycling Guide
+
+This guide is a general, educational reference used by the EcoVision AI
+retrieval-augmented assistant. It is not legal advice and it does not replace
+your local municipality's rules. Collection systems differ by country, city,
+and even by building. Always confirm the current local guidance before
+disposing of an item.
+
+## How to use this guide
+
+- Use the material sections to understand what an item is normally made of.
+- Follow the preparation steps before placing anything in a recycling bin.
+- When in doubt, check your local council or waste-management website.
+- Never place hazardous items such as batteries or chemicals in normal bins.
+- The classifier predicts a material category, not a specific product. A
+  prediction is an estimate and can be wrong.
+
+## General preparation rules
+
+- Empty and rinse containers so that no food or liquid remains.
+- Remove leftover food, grease, and absorbent liners before recycling.
+- Keep materials dry; wet paper and cardboard can spoil a whole load.
+- Flatten boxes and cartons to save space in the collection bin.
+- Do not shred paper into tiny pieces; small fragments are hard to recover.
+- Leave caps on plastic bottles only if your local programme asks for it.
+- Separate materials that are bonded together, such as a plastic window in a
+  paper envelope, when it is easy to do so.
+- Place items loosely in the bin; do not bag recyclables in plastic bags.
+
+## Cardboard
+
+Cardboard is a thick paper-based material used for shipping boxes, food
+packaging, and tubes. Corrugated cardboard is usually accepted in paper and
+cardboard recycling.
+
+- Flatten and fold boxes so they take up less space.
+- Remove tape, plastic labels, and polystyrene inserts when possible.
+- Keep cardboard dry; greasy pizza boxes belong in general waste or compost.
+- Waxed or waterproof cardboard is often not recyclable.
+- Very large volumes may need a household recycling centre.
+
+## Glass
+
+Glass is made from sand, soda ash, and limestone and can be recycled many times
+without losing quality. Bottles and jars are the usual accepted items.
+
+- Rinse bottles and jars and remove lids; metal lids may be recycled separately.
+- Do not mix in drinking glasses, mirrors, windows, or oven-proof glass, which
+  have different melting points.
+- Never place broken glass loose in a bin; wrap it safely or follow local
+  sharps guidance.
+- Ceramics and pottery are not glass and usually belong in general waste.
+- Check whether your area separates glass by colour.
+
+## Metal
+
+Metal packaging includes steel and aluminium cans, tins, foil, and some trays.
+Metal is highly recyclable and can be melted and reformed repeatedly.
+
+- Rinse cans and tins to remove food residue.
+- Push sharp lids inside the can and pinch the opening closed.
+- Aluminium foil can often be recycled if it is clean and scrunched into a
+  ball about the size of a fist.
+- Aerosol cans are accepted in many areas only when completely empty.
+- Do not place gas cylinders, paint tins with residue, or batteries in metal
+  recycling.
+
+## Paper
+
+Paper recycling covers newspapers, office paper, magazines, catalogues, and
+plain envelopes. Clean and dry paper has the best recovery value.
+
+- Keep paper clean, dry, and free of food.
+- Remove plastic film from magazines and windowed envelopes when practical.
+- Do not recycle used paper towels, tissues, or greasy food wrappers.
+- Shredded paper is usually better composted or taken to a drop-off point.
+- Paper cups often have a plastic lining and are not accepted everywhere.
+
+## Plastic
+
+Plastic is a broad family of materials with different recycling codes. Bottles,
+jugs, tubs, and some trays are commonly collected; films and small items often
+are not.
+
+- Check the resin code (1 to 7) inside the recycling triangle.
+- Rinse bottles and tubs and remove food residue.
+- Keep plastic bags and cling film out of curbside bins; they jam sorting
+  machinery. Many supermarkets collect them separately.
+- Black plastic is hard for sorting scanners to detect and is often rejected.
+- Do not recycle plastic cutlery, straws, or small caps loose in the bin.
+- Biodegradable and compostable plastics usually need industrial composting,
+  not normal plastic recycling.
+
+## Trash and general waste
+
+Trash is the category for items that cannot be recycled through normal
+collection. This includes heavily contaminated materials and composite items.
+
+- Bag or wrap sharp and messy waste so collection staff are protected.
+- Do not place recyclable material in the general waste bin if a recycling
+  stream is available.
+- Composite items such as crisp packets, laminated pouches, and some coffee
+  cups usually belong in general waste.
+- Reduce and reuse first; disposal is the last option.
+
+## Items that need special handling
+
+Some items must never go into household recycling or general waste bins.
+
+- Batteries can cause fires in collection trucks and recycling plants. Take
+  them to a battery drop-off or household hazardous waste point.
+- Electronics, cables, and chargers belong in e-waste collection points.
+- Paint, solvents, pesticides, and medicines require hazardous waste disposal.
+- Light bulbs: LEDs and fluorescents are usually e-waste, not glass recycling.
+- Syringes and medical waste need a pharmacy or clinical sharps service.
+- Textiles are often collected separately by charity shops or textile banks.
+
+## Common contamination mistakes
+
+- Leaving food in takeaway containers contaminates paper and cardboard nearby.
+- Putting recyclables inside plastic bags means they may be rejected unopened.
+- Adding greasy pizza boxes, used tissues, or wet paper lowers paper quality.
+- Mixing Pyrex, mirrors, or drinking glasses with container glass can ruin a
+  batch.
+- Placing loose shredded paper or small plastic pieces in the bin reduces
+  recovery.
+
+## Local rules disclaimer
+
+Recycling rules are local. The same item can be accepted in one city and
+rejected in another. This guide describes common practice only. Before acting,
+check your municipality's official guidance, your building's waste instructions,
+or a recognised local recycling database. When the correct stream is unclear,
+general waste is safer than contaminating a recycling load.

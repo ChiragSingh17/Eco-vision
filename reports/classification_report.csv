@@ -1,0 +1,19 @@
+split,class_name,precision,recall,f1,support
+validation,cardboard,0.9091,0.8333,0.8696,60
+validation,glass,0.9571,0.8933,0.9241,75
+validation,metal,0.8143,0.9344,0.8702,61
+validation,paper,0.8977,0.8876,0.8927,89
+validation,plastic,0.8873,0.875,0.8811,72
+validation,trash,0.75,0.8571,0.8,21
+validation,macro avg,0.8693,0.8801,0.873,378
+validation,weighted avg,0.8877,0.8836,0.8843,378
+validation,accuracy,,,0.8836,378
+test,cardboard,0.9298,0.8689,0.8983,61
+test,glass,0.8571,0.8919,0.8742,74
+test,metal,0.8983,0.8548,0.876,62
+test,paper,0.9302,0.8989,0.9143,89
+test,plastic,0.8784,0.9028,0.8904,72
+test,trash,0.76,0.95,0.8444,20
+test,macro avg,0.8756,0.8945,0.8829,378
+test,weighted avg,0.8917,0.8889,0.8893,378
+test,accuracy,,,0.8889,378
