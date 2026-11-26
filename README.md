@@ -973,7 +973,7 @@ python -m compileall -q src app scripts tests
 python -m pytest -q
 ```
 
-Measured result on this machine: **61 passed**.
+Measured result on this machine: **62 passed**.
 
 | Test file | Coverage |
 | --- | --- |
@@ -1005,10 +1005,13 @@ Use `git remote set-url origin ...` instead if the remote already exists.
 cache directories are ignored by Git. Small measured reports and source files
 are committed.
 
-`requirements.txt` is cloud-friendly: it pins CPU-only PyTorch wheels and
-excludes notebook/Kaggle/test extras, which live in `requirements-dev.txt`.
-`.streamlit/config.toml` disables the local first-run email prompt and usage
-statistics.
+`requirements.txt` is cloud-friendly: it pins CPU-only PyTorch wheels, uses full
+OpenCV on Windows and `opencv-python-headless` on Linux, and excludes
+notebook/Kaggle/test extras, which live in `requirements-dev.txt`.
+`src/predict.py` also treats OpenCV as optional at import time, so image upload
+inference works even on a minimal host without display libraries; only the CLI
+webcam window needs OpenCV. `.streamlit/config.toml` disables the local first-run
+email prompt and usage statistics.
 
 ### Checkpoint download for hosted apps
 
@@ -1051,6 +1054,10 @@ If no download source is configured, the app still starts and shows the normal
    download or Qwen/LLM features. Never put tokens in source files.
 6. Click **Deploy**. The first prediction will download the checkpoint if
    `MODEL_DOWNLOAD_URL` or `MODEL_REPO_ID` is set.
+
+If the cloud log still shows `ImportError: libGL.so.1` at `import cv2`, the old
+`opencv-python` wheel is installed. Redeploy after pulling this commit so Linux
+uses `opencv-python-headless`.
 
 Without secrets, the app remains usable with extractive RAG guidance and clear
 Qwen-unavailable warnings. No public deployment is included in this repository.

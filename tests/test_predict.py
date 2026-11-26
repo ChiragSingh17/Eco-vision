@@ -13,6 +13,7 @@ from src.predict import (
     ClassProbability,
     PredictionResult,
     WasteClassifier,
+    WebcamError,
     draw_prediction_overlay,
     predict_image,
 )
@@ -112,3 +113,28 @@ def test_overlay_preserves_frame_shape() -> None:
     assert annotated.shape == frame.shape
     assert annotated is not frame
     assert annotated.any()
+
+
+def test_missing_opencv_raises_a_webcam_error(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import src.predict as predict_module
+
+    monkeypatch.setattr(predict_module, "cv2", None)
+    with pytest.raises(WebcamError, match="OpenCV is unavailable"):
+        predict_module._require_cv2()
+    with pytest.raises(WebcamError, match="OpenCV is unavailable"):
+        predict_module.draw_prediction_overlay(
+            np.zeros((64, 64, 3), dtype=np.uint8),
+            PredictionResult(
+                predicted_class="plastic",
+                predicted_index=CLASS_NAMES.index("plastic"),
+                confidence=0.9,
+                top_predictions=(ClassProbability("plastic", 0.9),),
+                probabilities={name: 0.0 for name in CLASS_NAMES},
+                low_confidence=False,
+                threshold=0.6,
+                model_name="resnet18",
+                image_size=224,
+            ),
+        )

@@ -16,7 +16,10 @@ scipy>=1.11,<2.0
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0+cpu
 torchvision==0.29.2+cpu
-opencv-python>=4.9,<5.0
+# Full OpenCV keeps the Windows CLI webcam window working. Linux hosts use the
+# headless wheel because they have no libGL/GTK display libraries.
+opencv-python>=4.9,<5.0; sys_platform == "win32"
+opencv-python-headless>=4.9,<5.0; sys_platform != "win32"
 Pillow>=10.2,<13.0
 
 # Visualisation and application

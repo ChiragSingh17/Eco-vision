@@ -12,7 +12,6 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, BinaryIO
 
-import cv2
 import numpy as np
 import torch
 from PIL import Image
@@ -46,6 +45,28 @@ class ModelLoadError(RuntimeError):
 
 class WebcamError(RuntimeError):
     """Raised when the webcam cannot be opened or read."""
+
+
+try:
+    import cv2
+except Exception as error:  # pragma: no cover - depends on host libraries
+    # Image upload inference does not need OpenCV. Keep module import working on
+    # minimal Linux hosts where the GUI OpenCV wheel cannot load libGL.
+    cv2 = None  # type: ignore[assignment]
+    CV2_IMPORT_ERROR: Exception | None = error
+else:
+    CV2_IMPORT_ERROR = None
+
+
+def _require_cv2():
+    """Return the cv2 module or raise a clear webcam-specific error."""
+    if cv2 is None:
+        raise WebcamError(
+            "OpenCV is unavailable in this environment. Image upload still "
+            "works; install opencv-python-headless on Linux for webcam support. "
+            f"Import error: {CV2_IMPORT_ERROR}"
+        )
+    return cv2
 
 
 @dataclass(frozen=True)
@@ -383,6 +404,7 @@ def print_result(result: PredictionResult, image_path: Path) -> None:
 
 def open_camera(index: int) -> cv2.VideoCapture:
     """Open a camera with a Windows-friendly backend and fallback."""
+    cv2 = _require_cv2()
     if sys.platform.startswith("win"):
         capture = cv2.VideoCapture(index, cv2.CAP_DSHOW)
     else:
@@ -405,6 +427,7 @@ def draw_prediction_overlay(
     fps: float | None = None,
 ) -> np.ndarray:
     """Draw a readable prediction panel on a BGR webcam frame."""
+    cv2 = _require_cv2()
     annotated = frame.copy()
     height, width = annotated.shape[:2]
     panel_height = 150 if result.low_confidence else 125
@@ -488,6 +511,7 @@ def draw_prediction_overlay(
 
 def save_snapshot(frame: np.ndarray) -> Path:
     """Save an annotated webcam frame and return its path."""
+    cv2 = _require_cv2()
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     snapshot_path = REPORTS_DIR / f"webcam_snapshot_{timestamp}.jpg"
@@ -505,6 +529,7 @@ def run_webcam(
     max_frames: int = 0,
 ) -> None:
     """Run live webcam prediction until q or ESC is pressed."""
+    cv2 = _require_cv2()
     if predict_every < 1:
         raise ValueError("predict_every must be at least 1.")
     if max_frames < 0:
