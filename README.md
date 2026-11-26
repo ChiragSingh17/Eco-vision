@@ -11,7 +11,8 @@ image and retrieve recycling guidance from a curated knowledge base.
 > `streamlit run app/app.py`. The held-out test accuracy is **88.89%** and
 > macro F1 is **88.29%**. The reusable predictor returns top-3 classes and a
 > low-confidence warning. Qwen Vision and the language model are optional; the
-> app and RAG assistant remain usable without a token. All numbers below are
+> app and RAG assistant remain usable without a token. Cloud deployment files
+> and an optional checkpoint downloader are included. All numbers below are
 > measured, not estimated.
 
 ---
@@ -117,6 +118,7 @@ Eco Vision/                         <- project root on this machine
 |   +-- vision_assistant.py         <- Stage 6
 |   +-- recycling_assistant.py      <- Stage 7
 |   +-- analytics.py                <- Stage 8
+|   +-- model_download.py           <- hosted deployment checkpoint helper
 |
 +-- app/
 |   +-- app.py                      <- Stage 8
@@ -158,14 +160,18 @@ Eco Vision/                         <- project root on this machine
 +-- tests/                          <- tests added in Stage 9
 +-- .env.example                    <- secret template (safe to commit)
 +-- .gitignore
-+-- requirements.txt
++-- .streamlit/
+|   +-- config.toml                 <- safe local Streamlit defaults
++-- requirements.txt                <- cloud-friendly runtime dependencies
++-- requirements-dev.txt            <- notebook, Kaggle CLI, pytest
 +-- requirements-optional.txt       <- TensorFlow comparison only
 +-- README.md
 ```
 
-The requested structure is kept, with two small additions: `src/config.py` for
-shared constants and `scripts/check_environment.py` for environment
-verification. Both reduce duplication and beginner mistakes.
+The requested structure is kept, with a few practical additions: `src/config.py`
+for shared constants, `scripts/check_environment.py` for environment
+verification, and `src/model_download.py` for hosted deployments. They reduce
+duplication and beginner mistakes.
 
 ---
 
@@ -232,16 +238,19 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 # Update the packaging tools.
 python -m pip install --upgrade pip setuptools wheel
 
-# Install PyTorch. The CPU command is safest for a first setup.
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-
-# Install the rest of the project dependencies.
+# Install runtime dependencies. This pins CPU-only PyTorch wheels, so hosted
+# Linux builds do not pull large CUDA packages.
 pip install -r requirements.txt
+
+# Optional: notebook, Kaggle CLI, and pytest for local development.
+pip install -r requirements-dev.txt
 ```
 
 For an NVIDIA GPU, use the official selector at
-<https://pytorch.org/get-started/locally/> to get the correct CUDA wheel, then
-run `pip install -r requirements.txt`. Do not guess a CUDA version.
+<https://pytorch.org/get-started/locally/> to get the correct CUDA wheel. Replace
+the two pinned `+cpu` torch lines before installing, or install CUDA PyTorch
+first and omit those lines from your local environment. Do not guess a CUDA
+version.
 
 ### VS Code
 
@@ -396,7 +405,7 @@ but prints `[NEXT] Download the dataset before training any model.`
 | `py -3.11` is not found | Install Python 3.11 and enable the Python launcher, or use the full path to `python.exe`. |
 | `python` is 3.13 | The environment was created with the wrong interpreter. Delete `.venv`, then run `py -3.11 -m venv .venv` again. |
 | PyTorch install is slow | It is a large download. Use a stable connection. CPU wheels are smaller than CUDA wheels. |
-| `kaggle` command not found | Activate `.venv` and run `pip install -r requirements.txt` again. |
+| `kaggle` command not found | Activate `.venv` and run `pip install -r requirements-dev.txt` again. |
 | Kaggle returns 401/403 | Recreate `kaggle.json`; verify it is in `C:\Users\<you>\.kaggle\`. |
 | Dataset folders are nested | This is expected. Stage 2 searches recursively. |
 | OneDrive locks or syncs files | Pause OneDrive while copying datasets or training. The project path is inside OneDrive. |
@@ -964,7 +973,7 @@ python -m compileall -q src app scripts tests
 python -m pytest -q
 ```
 
-Measured result on this machine: **56 passed in 37.67s**.
+Measured result on this machine: **61 passed**.
 
 | Test file | Coverage |
 | --- | --- |
@@ -975,39 +984,78 @@ Measured result on this machine: **56 passed in 37.67s**.
 | `tests/test_recycling_assistant.py` | Guide parsing, TF-IDF retrieval, extractive and stub LLM answers |
 | `tests/test_analytics.py` | History round-trip, aggregates, buckets, CSV export, corrupt data |
 | `tests/test_app.py` | AppTest smoke checks for entrypoint and every page |
+| `tests/test_model_download.py` | URL/HF checkpoint download, atomic write, validation, token use |
 
 The tests need no Hugging Face token or network access. Vision and RAG language
-models are injected as stubs. Tests that require the trained checkpoint skip
-cleanly when `models/waste_classifier.pth` is absent.
+models are injected as stubs. Download tests use fake HTTP/HF backends. Tests
+that require the trained checkpoint skip cleanly when
+`models/waste_classifier.pth` is absent.
 
 ### Git and deployment
 
-Initialize the local repository when ready:
+A local Git repository is already initialized. To publish it:
 
 ```powershell
-git init
-git add .
-git commit -m "Complete EcoVision AI: classifier, assistants, dashboard, and tests"
+git remote add origin https://github.com/<your-username>/ecovision-ai.git
+git push -u origin main
 ```
 
+Use `git remote set-url origin ...` instead if the remote already exists.
 `.env`, raw data, processed images, generated checkpoints, history CSV, and
 cache directories are ignored by Git. Small measured reports and source files
-are intended to be committed.
+are committed.
 
-For Streamlit Cloud or another host:
+`requirements.txt` is cloud-friendly: it pins CPU-only PyTorch wheels and
+excludes notebook/Kaggle/test extras, which live in `requirements-dev.txt`.
+`.streamlit/config.toml` disables the local first-run email prompt and usage
+statistics.
 
-1. Push the committed repository to your own GitHub account.
-2. Connect it in Streamlit Cloud and set `app/app.py` as the entrypoint.
-3. Add `HF_TOKEN` and optional model settings in the host's secrets UI, never
-   in the repository.
-4. Supply `models/waste_classifier.pth` through a private model/Release download
-   step or your deployment storage. The checkpoint is intentionally not in Git.
-5. Verify the app without secrets first; it should degrade to classifier-only
-   detection and extractive RAG guidance.
+### Checkpoint download for hosted apps
 
-No public deployment is included in this repository. Screenshots are not
-bundled because none were captured from a live browser session; run the app to
-see the actual UI.
+The 44.8 MB checkpoint is intentionally not in Git. `src/model_download.py`
+downloads it on first classifier use when one of these secrets is present:
+
+```toml
+# Streamlit Cloud -> App settings -> Secrets (top-level keys become env vars)
+
+# Option A: direct URL, e.g. a public GitHub Release asset
+MODEL_DOWNLOAD_URL = "https://github.com/<user>/<repo>/releases/download/v1/waste_classifier.pth"
+
+# Option B: Hugging Face model repo (MODEL_FILENAME defaults to waste_classifier.pth)
+# MODEL_REPO_ID = "<your-username>/ecovision-model"
+# MODEL_FILENAME = "waste_classifier.pth"
+
+# Optional for private sources; HF_TOKEN is reused for private HF repos.
+# HF_TOKEN = "hf_your_token_here"
+# MODEL_DOWNLOAD_TOKEN = "your_private_release_token"
+```
+
+Downloads are written to a `.part` file and atomically replaced only after a
+minimum-size check, so an HTML error page or Git LFS pointer is rejected. You
+can also pre-download locally:
+
+```powershell
+python -m src.model_download --url "https://example.com/waste_classifier.pth"
+```
+
+If no download source is configured, the app still starts and shows the normal
+"run `python -m src.train`" message when detection is attempted.
+
+### Deploy on Streamlit Community Cloud
+
+1. Push the repository to GitHub using the commands above.
+2. Go to <https://share.streamlit.io> and click **Create app**.
+3. Select the repo, branch `main`, and main file path `app/app.py`.
+4. In **Advanced settings**, select **Python 3.11**.
+5. Paste the TOML secrets above into the **Secrets** field if you want model
+   download or Qwen/LLM features. Never put tokens in source files.
+6. Click **Deploy**. The first prediction will download the checkpoint if
+   `MODEL_DOWNLOAD_URL` or `MODEL_REPO_ID` is set.
+
+Without secrets, the app remains usable with extractive RAG guidance and clear
+Qwen-unavailable warnings. No public deployment is included in this repository.
+Screenshots are not bundled because none were captured from a live browser
+session; run the app to see the actual UI.
 
 ---
 
@@ -1023,7 +1071,7 @@ see the actual UI.
 | 6 | Qwen Vision integration | Complete, optional and fallback-tested |
 | 7 | LangChain RAG recycling assistant | Complete, cited and fallback-tested |
 | 8 | Streamlit UI, analytics, history | Complete, AppTest smoke-checked |
-| 9 | Tests, documentation, Git, deployment guide | Complete locally; cloud deployment documented, not published |
+| 9 | Tests, documentation, Git, deployment files | Complete locally; Streamlit Cloud steps documented, not published |
 
 Each stage was implemented and verified before the next stage began.
 
@@ -1069,8 +1117,8 @@ The completed UI now:
 - `.env.example` documents required variables without containing real values.
 - Streamlit Cloud secrets must be configured in the deployment dashboard.
 - `.pth` model files and the dataset are ignored by Git.
-- Stage 9 documents distributing the trained model through a Hugging Face
-  model repository or a GitHub Release with a startup download step.
+- Stage 9 implements a startup downloader for Hugging Face model repos or
+  GitHub Release/cloud-storage URLs; configure it through deployment secrets.
 - Never place a Hugging Face token, Kaggle key, or API key in source code.
 
 ---

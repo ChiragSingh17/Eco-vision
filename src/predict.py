@@ -28,6 +28,7 @@ from src.config import (
     NUM_CLASSES,
     REPORTS_DIR,
 )
+from src.model_download import ModelDownloadError, maybe_download_model
 from src.preprocessing import (
     ImageValidationError,
     get_eval_transform,
@@ -126,6 +127,10 @@ class WasteClassifier:
         self.model.eval()
 
     def _load_checkpoint(self) -> dict[str, Any]:
+        try:
+            maybe_download_model(self.model_path)
+        except ModelDownloadError as error:
+            raise ModelLoadError(str(error)) from error
         if not self.model_path.exists():
             raise ModelLoadError(
                 f"Model checkpoint not found: {self.model_path}\n"
